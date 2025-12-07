@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moonlight Homestay | Mudigere Luxury Retreat</title>
+    
+    <!-- TAILWIND CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2d4a22',
+                        'primary-dark': '#1a3014',
+                        accent: '#c6a87c',
+                        'bg-body': '#fdfbf7',
+                    },
+                    fontFamily: {
+                        sans: ['Montserrat', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- SAFETY CSS (Fixes broken layout if Tailwind fails) -->
+    <style>
+        /* Basic Resets */
+        body { margin: 0; font-family: 'Montserrat', sans-serif; background-color: #fdfbf7; padding-top: 80px; }
+        img { max-width: 100%; height: auto; }
+        
+        /* Navigation Bar Styling (Manual Override) */
+        nav { 
+            display: flex; justify-content: space-between; align-items: center; 
+            padding: 0 5%; background: rgba(255,255,255,0.95); 
+            position: fixed; top: 0; width: 100%; z-index: 1000; height: 80px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1); box-sizing: border-box;
+        }
+        
+        /* Desktop Menu (Forced Visible on Desktop) */
+        #nav-menu { 
+            display: none; /* Hidden by default (mobile) */
+            gap: 2rem; 
+            list-style: none; 
+            margin: 0;
+            padding: 0;
+            align-items: center;
+        }
+        
+        /* Show Desktop Menu on large screens */
+        @media (min-width: 768px) {
+            #nav-menu { display: flex !important; }
+            .mobile-btn { display: none !important; }
+        }
+
+        /* Mobile Menu Button */
+        .mobile-btn {
+            font-size: 1.5rem;
+            color: #2d4a22;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        /* Utility Classes for JS Toggling */
+        .hidden { display: none !important; }
+        .block { display: block !important; }
+        .flex { display: flex !important; }
+        
+        /* Partner Logos */
+        .partner-logo-img { height: 30px !important; width: auto !important; }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="bg-bg-body text-gray-800 font-sans leading-relaxed pt-20">
+
+    <!-- NAVBAR -->
+    <nav class="fixed top-0 w-full h-20 bg-white/95 backdrop-blur-md shadow-sm z-40 flex justify-between items-center px-[5%] transition-all duration-300 border-b border-gray-100">
+        <div class="text-2xl font-bold text-primary tracking-wide font-serif">
+            Moonlight <span class="text-accent">Homestay</span>
+        </div>
+        
+        <!-- Mobile Menu Button -->
+        <button class="md:hidden text-2xl text-primary mobile-btn" onclick="toggleMobileMenu()">☰</button>
+
+        <!-- Desktop Menu -->
+        <ul id="nav-menu" class="hidden md:flex gap-8 items-center m-0">
+            <li><a onclick="showPage('home')" id="link-home" class="nav-link text-sm font-medium cursor-pointer hover:text-primary transition relative group text-primary font-bold">Home<span class="absolute bottom-0 left-0 w-full h-0.5 bg-accent"></span></a></li>
+            <li><a onclick="showPage('about')" id="link-about" class="nav-link text-sm font-medium cursor-pointer hover:text-primary transition relative group">About<span class="absolute bottom-0 left-0 w-0 h-0.5 bg-accent transition-all group-hover:w-full"></span></a></li>
+            <li><a onclick="showPage('rooms')" id="link-rooms" class="nav-link text-sm font-medium cursor-pointer hover:text-primary transition relative group">Rooms<span class="absolute bottom-0 left-0 w-0 h-0.5 bg-accent transition-all group-hover:w-full"></span></a></li>
+            <li><a onclick="showPage('gallery')" id="link-gallery" class="nav-link text-sm font-medium cursor-pointer hover:text-primary transition relative group">Gallery<span class="absolute bottom-0 left-0 w-0 h-0.5 bg-accent transition-all group-hover:w-full"></span></a></li>
+            <li><a onclick="showPage('contact')" id="link-contact" class="nav-link text-sm font-medium cursor-pointer hover:text-primary transition relative group">Contact<span class="absolute bottom-0 left-0 w-0 h-0.5 bg-accent transition-all group-hover:w-full"></span></a></li>
+            <li><button onclick="openWhatsapp()" class="bg-primary text-white px-6 py-2 rounded-full font-semibold text-sm shadow-lg hover:bg-primary-dark hover:-translate-y-1 transition transform duration-300">Book Now</button></li>
+        </ul>
+
+        <!-- Mobile Menu Overlay -->
+        <div id="mobile-menu-overlay" class="fixed top-20 left-0 w-full bg-white shadow-lg flex-col p-8 gap-4 hidden md:hidden">
+             <a onclick="showPage('home')" class="block py-2 text-primary font-medium border-b border-gray-100">Home</a>
+             <a onclick="showPage('about')" class="block py-2 text-gray-600 font-medium border-b border-gray-100">About</a>
+             <a onclick="showPage('rooms')" class="block py-2 text-gray-600 font-medium border-b border-gray-100">Rooms</a>
+             <a onclick="showPage('gallery')" class="block py-2 text-gray-600 font-medium border-b border-gray-100">Gallery</a>
+             <a onclick="showPage('contact')" class="block py-2 text-gray-600 font-medium border-b border-gray-100">Contact</a>
+             <button onclick="openWhatsapp()" class="mt-4 w-full bg-primary text-white py-3 rounded-lg font-bold">Book via WhatsApp</button>
+        </div>
+    </nav>
+
+    <!-- === PAGE: HOME === -->
+    <div id="home" class="page-section block animate-fade-in">
+        <!-- Hero Section -->
+        <header class="relative h-[calc(100vh-80px)] flex flex-col justify-center items-center text-center text-white px-4 bg-cover bg-center bg-fixed" style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1449844908441-8829872d2607?q=80&w=1920&auto=format&fit=crop');">
+            <h1 class="text-5xl md:text-6xl font-serif font-bold mb-4 drop-shadow-lg">Wake up to the<br>Mist of Mudigere.</h1>
+            <p class="text-lg md:text-xl mb-8 text-gray-100 max-w-2xl">20 Acres of Private Coffee Estate & Nature</p>
+            <button onclick="showPage('rooms')" class="bg-white text-primary px-8 py-3 rounded-full font-bold shadow-xl hover:bg-gray-100 hover:scale-105 transition duration-300 text-black">View Rooms</button>
+        </header>
+        
+        <!-- Partners Bar -->
+        <div class="bg-gray-100 py-6 flex justify-center items-center gap-12 border-b border-gray-200">
+            <a href="https://www.airbnb.co.in/rooms/1517421482421924786?source_impression_id=p3_1765098529_P3pPOA0pGR0odUwK" target="_blank" class="opacity-60 hover:opacity-100 hover:scale-105 transition duration-300 grayscale hover:grayscale-0">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/6/69/Airbnb_Logo_B%C3%A9lo.svg" alt="Airbnb" class="h-8 partner-logo-img" style="height: 30px; width: auto;">
+            </a>
+            <a href="https://www.booking.com/hotel/in/moonlight-homestay-its-a-beautiful-place.en-gb.html" target="_blank" class="opacity-60 hover:opacity-100 hover:scale-105 transition duration-300 grayscale hover:grayscale-0">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/b/be/Booking.com_logo.svg" alt="Booking.com" class="h-8 partner-logo-img" style="height: 30px; width: auto;">
+            </a>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-6 py-16">
+            <!-- Amenities -->
+            <div class="grid md:grid-cols-3 gap-8 mb-20">
+                <div class="text-center p-6 bg-white rounded-2xl shadow-sm hover:shadow-md transition hover:-translate-y-2 duration-300">
+                    <div class="text-5xl mb-4">☕</div>
+                    <h4 class="text-xl font-serif font-bold text-primary mb-2">Estate Coffee</h4>
+                    <p class="text-gray-500 text-sm">Fresh brew from our own plantation.</p>
+                </div>
+                <div class="text-center p-6 bg-white rounded-2xl shadow-sm hover:shadow-md transition hover:-translate-y-2 duration-300">
+                    <div class="text-5xl mb-4">🔥</div>
+                    <h4 class="text-xl font-serif font-bold text-primary mb-2">Bonfire</h4>
+                    <p class="text-gray-500 text-sm">Warm nights under the stars.</p>
+                </div>
+                <div class="text-center p-6 bg-white rounded-2xl shadow-sm hover:shadow-md transition hover:-translate-y-2 duration-300">
+                    <div class="text-5xl mb-4">🥘</div>
+                    <h4 class="text-xl font-serif font-bold text-primary mb-2">Malnad Food</h4>
+                    <p class="text-gray-500 text-sm">Authentic local home cooked meals.</p>
+                </div>
+            </div>
+
+            <!-- Home Gallery -->
+            <div class="grid grid-cols-2 md:grid-cols-4 grid-rows-2 gap-4 h-[500px] mb-20 gallery-container">
+                <div class="col-span-2 row-span-2 rounded-2xl overflow-hidden cursor-zoom-in group relative">
+                    <img src="https://images.unsplash.com/photo-1544984243-ec57ea16fe25?q=80&w=1000&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" alt="Estate View">
+                </div>
+                <div class="rounded-2xl overflow-hidden cursor-zoom-in group relative">
+                    <img src="https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?q=80&w=1000&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" alt="Coffee">
+                </div>
+                <div class="rounded-2xl overflow-hidden cursor-zoom-in group relative">
+                    <img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?q=80&w=1000&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" alt="Mist">
+                </div>
+                <div class="col-span-2 rounded-2xl overflow-hidden cursor-zoom-in group relative">
+                    <img src="https://images.unsplash.com/photo-1629140727571-9b5c6f6267b4?q=80&w=1000&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" alt="Food">
+                </div>
+            </div>
+
+            <!-- Testimonials -->
+            <div class="text-center mb-20">
+                <h2 class="text-3xl font-serif font-bold text-primary mb-2">Guest Stories</h2>
+                <p class="text-accent uppercase tracking-widest text-sm font-bold mb-12">Loved by Travelers</p>
+                
+                <div class="grid md:grid-cols-3 gap-8 text-left">
+                    <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 hover:shadow-lg transition duration-300">
+                        <div class="text-yellow-400 mb-4">★★★★★</div>
+                        <p class="text-gray-600 italic mb-6">"The location is absolutely magical. Waking up to the mist rolling over the coffee plantation was the highlight of our trip."</p>
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 bg-accent rounded-full flex items-center justify-center text-white font-bold">R</div>
+                            <span class="font-bold text-gray-800">Rahul Sharma</span>
+                        </div>
+                    </div>
+                    <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 hover:shadow-lg transition duration-300">
+                        <div class="text-yellow-400 mb-4">★★★★★</div>
+                        <p class="text-gray-600 italic mb-6">"Best Malnad food I've ever had! The rooms were spacious and clean, and the evening bonfire was perfect."</p>
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 bg-accent rounded-full flex items-center justify-center text-white font-bold">P</div>
+                            <span class="font-bold text-gray-800">Priya Naik</span>
+                        </div>
+                    </div>
+                    <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 hover:shadow-lg transition duration-300">
+                        <div class="text-yellow-400 mb-4">★★★★★</div>
+                        <p class="text-gray-600 italic mb-6">"A true escape from the city chaos. The silence here is healing. We loved the short trek within the estate."</p>
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 bg-accent rounded-full flex items-center justify-center text-white font-bold">A</div>
+                            <span class="font-bold text-gray-800">Arjun Gowda</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Home Map -->
+            <div class="text-center mb-8">
+                <h2 class="text-3xl font-serif font-bold text-primary">Find Your Way</h2>
+            </div>
+            <div class="h-96 w-full rounded-2xl overflow-hidden shadow-lg">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15549.627230490892!2d75.6358356!3d13.1206151!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba4d78297079c61%3A0x63363e1d670172e!2sMudigere%2C%20Karnataka!5e0!3m2!1sen!2sin!4v1709476834151!5m2!1sen!2sin" 
+                    width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- === PAGE: ABOUT === -->
+    <div id="about" class="page-section hidden animate-fade-in">
+        <div class="max-w-7xl mx-auto px-6 py-16">
+            <div class="text-center mb-16">
+                <p class="text-accent uppercase tracking-widest text-sm font-bold">Our Story</p>
+                <h2 class="text-4xl font-serif font-bold text-primary mt-2">A Sanctuary in Nature</h2>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="rounded-2xl overflow-hidden shadow-2xl rotate-2 hover:rotate-0 transition duration-500">
+                    <img src="https://images.unsplash.com/photo-1544984243-ec57ea16fe25?q=80&w=1000&auto=format&fit=crop" class="w-full h-full object-cover" alt="Estate">
+                </div>
+                <div>
+                    <h3 class="text-2xl font-serif font-bold text-primary mb-4">More than just a stay.</h3>
+                    <p class="text-gray-600 mb-4 leading-relaxed">Moonlight Homestay is a heritage property located in the heart of Mudigere's coffee belt. For over 40 years, our family has cultivated coffee here, and now we open our doors to travelers looking for peace.</p>
+                    <p class="text-gray-600 mb-8 leading-relaxed">We are located 20 minutes from the main town, ensuring absolute silence except for the chirping of birds and the rustling of leaves.</p>
+                    <button onclick="showPage('contact')" class="bg-primary text-white px-8 py-3 rounded-full font-bold shadow-lg hover:bg-primary-dark transition">Get Directions</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- === PAGE: ROOMS === -->
+    <div id="rooms" class="page-section hidden animate-fade-in">
+        <div class="max-w-7xl mx-auto px-6 py-16">
+            <div class="text-center mb-16">
+                <p class="text-accent uppercase tracking-widest text-sm font-bold">Accommodation</p>
+                <h2 class="text-4xl font-serif font-bold text-primary mt-2">Choose Your Stay</h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Room 1 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-2xl hover:-translate-y-2 transition duration-300">
+                    <div class="h-64 overflow-hidden cursor-zoom-in gallery-container">
+                        <img src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?q=80&w=1000&auto=format&fit=crop" class="w-full h-full object-cover hover:scale-110 transition duration-500" alt="Valley View Room">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-serif font-bold text-gray-800">Valley View Room</h3>
+                        <p class="text-gray-500 text-sm mt-2 mb-4">Perfect for couples. Balcony attached with scenic views.</p>
+                        <span class="block text-accent font-bold text-lg mb-4">₹2,500 / Night</span>
+                        <button onclick="openWhatsapp('Valley View')" class="w-full border-2 border-primary text-primary py-2 rounded-lg font-bold hover:bg-primary hover:text-white transition">Check Availability</button>
+                    </div>
+                </div>
+
+                <!-- Room 2 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-2xl hover:-translate-y-2 transition duration-300">
+                    <div class="h-64 overflow-hidden cursor-zoom-in gallery-container">
+                        <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?q=80&w=1000&auto=format&fit=crop" class="w-full h-full object-cover hover:scale-110 transition duration-500" alt="Family Suite">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-serif font-bold text-gray-800">Family Heritage Suite</h3>
+                        <p class="text-gray-500 text-sm mt-2 mb-4">For families of 4. Large living area with heritage decor.</p>
+                        <span class="block text-accent font-bold text-lg mb-4">₹4,500 / Night</span>
+                        <button onclick="openWhatsapp('Family Suite')" class="w-full border-2 border-primary text-primary py-2 rounded-lg font-bold hover:bg-primary hover:text-white transition">Check Availability</button>
+                    </div>
+                </div>
+
+                <!-- Room 3 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-2xl hover:-translate-y-2 transition duration-300">
+                    <div class="h-64 overflow-hidden cursor-zoom-in gallery-container">
+                        <img src="https://images.unsplash.com/photo-1555854743-e3c2f6a92b86?q=80&w=1000&auto=format&fit=crop" class="w-full h-full object-cover hover:scale-110 transition duration-500" alt="Dormitory">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-serif font-bold text-gray-800">Traveler's Dorm</h3>
+                        <p class="text-gray-500 text-sm mt-2 mb-4">For groups of 6-10. Bunk beds with individual lockers.</p>
+                        <span class="block text-accent font-bold text-lg mb-4">₹1,200 / Person</span>
+                        <button onclick="openWhatsapp('Dormitory')" class="w-full border-2 border-primary text-primary py-2 rounded-lg font-bold hover:bg-primary hover:text-white transition">Check Availability</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- === PAGE: GALLERY === -->
+    <div id="gallery" class="page-section hidden animate-fade-in">
+        <div class="max-w-7xl mx-auto px-6 py-16">
+            <div class="text-center mb-16">
+                <p class="text-accent uppercase tracking-widest text-sm font-bold">Photo Diary</p>
+                <h2 class="text-4xl font-serif font-bold text-primary mt-2">Life at Moonlight</h2>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 gallery-container">
+                <div class="h-72 rounded-2xl overflow-hidden cursor-zoom-in shadow-md hover:shadow-xl transition group">
+                    <img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?q=80&w=1000&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" alt="Nature">
+                </div>
+                <div class="h-72 rounded-2xl overflow-hidden cursor-zoom-in shadow-md hover:shadow-xl transition group">
+                    <img src="https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?q=80&w=1000&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" alt="Coffee">
+                </div>
+                <div class="h-72 rounded-2xl overflow-hidden cursor-zoom-in shadow-md hover:shadow-xl transition group">
+                    <img src="https://images.unsplash.com/photo-1629140727571-9b5c6f6267b4?q=80&w=1000&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" alt="Food">
+                </div>
+                <div class="h-72 rounded-2xl overflow-hidden cursor-zoom-in shadow-md hover:shadow-xl transition group">
+                    <img src="https://images.unsplash.com/photo-1497935586351-b67a49e012bf?q=80&w=1000&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" alt="Bonfire">
+                </div>
+                <div class="h-72 rounded-2xl overflow-hidden cursor-zoom-in shadow-md hover:shadow-xl transition group">
+                    <img src="https://images.unsplash.com/photo-1510798831971-661eb04b3739?q=80&w=1000&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" alt="Trekking">
+                </div>
+                <div class="h-72 rounded-2xl overflow-hidden cursor-zoom-in shadow-md hover:shadow-xl transition group">
+                    <img src="https://images.unsplash.com/photo-1601918774755-8f53bc830371?q=80&w=1000&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" alt="Room View">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- === PAGE: CONTACT === -->
+    <div id="contact" class="page-section hidden animate-fade-in">
+        <div class="max-w-7xl mx-auto px-6 py-16">
+            <div class="text-center mb-16">
+                <p class="text-accent uppercase tracking-widest text-sm font-bold">Get In Touch</p>
+                <h2 class="text-4xl font-serif font-bold text-primary mt-2">Visit Us</h2>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12">
+                <div class="bg-white p-10 rounded-2xl shadow-lg text-center flex flex-col justify-center items-center">
+                    <h3 class="text-2xl font-serif font-bold text-gray-800 mb-6">Contact Details</h3>
+                    <p class="text-lg text-gray-600 mb-4">📞 +91 98765 43210</p>
+                    <p class="text-lg text-gray-600 mb-4">✉️ hello@moonlighthomestay.com</p>
+                    <p class="text-lg text-gray-600 mb-8">📍 Mudigere, Chikmagalur Dist, Karnataka</p>
+                    <button onclick="openWhatsapp()" class="bg-[#25D366] text-white px-8 py-3 rounded-full font-bold shadow-md hover:shadow-xl hover:scale-105 transition duration-300 flex items-center gap-2">
+                        <span>Chat on WhatsApp</span>
+                    </button>
+                </div>
+                <div class="h-96 rounded-2xl overflow-hidden shadow-lg">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15549.627230490892!2d75.6358356!3d13.1206151!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba4d78297079c61%3A0x63363e1d670172e!2sMudigere%2C%20Karnataka!5e0!3m2!1sen!2sin!4v1709476834151!5m2!1sen!2sin" 
+                        width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="bg-primary-dark text-white pt-20 pb-8 mt-auto">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-3 gap-12 mb-16">
+            <div>
+                <div class="text-2xl font-serif font-bold mb-6">Moonlight <span class="text-accent">Homestay</span></div>
+                <p class="text-gray-400">Escape to the hills. Find your peace in the heart of nature.</p>
+            </div>
+            <div>
+                <h4 class="text-xl font-bold text-accent mb-6">Contact</h4>
+                <p class="text-gray-400 mb-2">📍 Mudigere, Chikmagalur, Karnataka</p>
+                <p class="text-gray-400 mb-2">📞 +91 98765 43210</p>
+                <p class="text-gray-400">✉️ hello@moonlighthomestay.com</p>
+            </div>
+            <div>
+                <h4 class="text-xl font-bold text-accent mb-6">Quick Links</h4>
+                <ul class="space-y-2 text-gray-400">
+                    <li><a onclick="showPage('about')" class="hover:text-accent cursor-pointer transition">About Us</a></li>
+                    <li><a onclick="showPage('rooms')" class="hover:text-accent cursor-pointer transition">Accommodations</a></li>
+                    <li><a onclick="showPage('gallery')" class="hover:text-accent cursor-pointer transition">Photo Gallery</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="text-center text-gray-600 text-sm border-t border-gray-800 pt-8">
+            &copy; 2024 Moonlight Homestay. All Rights Reserved.
+        </div>
+    </footer>
+
+    <!-- Link to JS File -->
+    <script src="script.js"></script>
+    
+    <!-- Animation Styles -->
+    <style>
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+    </style>
+</body>
+</html>
